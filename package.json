@@ -1,7 +1,7 @@
 {
   "name": "echo-ai",
-  "version": "0.2.0",
-  "description": "Echo — an intelligent personal productivity and information management platform",
+  "version": "1.0.0",
+  "description": "Echo: tasks, notes, search and stats. Runs as a web app, an Android app or a desktop app.",
   "main": "src/server.js",
   "type": "commonjs",
   "engines": {
@@ -11,10 +11,20 @@
     "start": "node --no-warnings=ExperimentalWarning src/server.js",
     "dev": "node --no-warnings=ExperimentalWarning --watch src/server.js",
     "test": "node --no-warnings=ExperimentalWarning --test test/*.test.js",
-    "seed": "node --no-warnings=ExperimentalWarning scripts/seed-demo.js"
+    "seed": "node --no-warnings=ExperimentalWarning scripts/seed-demo.js",
+    "build:app": "node scripts/build-app.js",
+    "build:android": "scripts/build-android.sh",
+    "build:desktop": "scripts/build-desktop.sh"
   },
   "dependencies": {
     "express": "^4.21.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "esbuild": "^0.28.2"
+  }
 }

@@ -1,0 +1,8 @@
+{
+  "appId": "app.echo.productivity",
+  "appName": "Echo",
+  "webDir": "dist/app",
+  "android": {
+    "backgroundColor": "#f6f6f4"
+  }
+}

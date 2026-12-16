@@ -96,10 +96,10 @@ function recommend(tasks, { now = new Date(), limit = 5, minutes = null } = {}) 
   const overdue = open.filter((t) => t.due_date && daysBetween(today, t.due_date) < 0).length;
   const dueToday = open.filter((t) => t.due_date === today).length;
   let focus;
-  if (!open.length) focus = 'Everything is done. Add a task or enjoy the free time.';
-  else if (overdue) focus = `Clear the ${overdue} overdue task${overdue > 1 ? 's' : ''} first; they are holding everything else back.`;
-  else if (dueToday) focus = `${dueToday} task${dueToday > 1 ? 's are' : ' is'} due today. Start with "${recommendations[0].title}".`;
-  else focus = `No deadlines today. A good moment for "${recommendations[0].title}".`;
+  if (!open.length) focus = 'No open tasks.';
+  else if (overdue) focus = `${overdue} overdue task${overdue > 1 ? 's' : ''}, shown first.`;
+  else if (dueToday) focus = `${dueToday} task${dueToday > 1 ? 's' : ''} due today.`;
+  else focus = 'Nothing due today.';
 
   return { focus, recommendations, plan, open: open.length };
 }

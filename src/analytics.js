@@ -65,14 +65,14 @@ function computeAnalytics(tasks, notes, { now = new Date(), days = 14 } = {}) {
   const busiest = [...byWeekday].sort((a, b) => b.completed - a.completed)[0];
   const insights = [];
   if (tasks.length) {
-    if (last7 > prev7) insights.push(`You completed ${last7} tasks in the last 7 days, up from ${prev7} the week before.`);
-    else if (last7 < prev7) insights.push(`You completed ${last7} tasks this week versus ${prev7} last week.`);
-    if (busiest && busiest.completed > 0) insights.push(`${busiest.day} is your most productive day.`);
+    if (last7 > prev7) insights.push(`${last7} tasks done in the last 7 days, up from ${prev7} the week before.`);
+    else if (last7 < prev7) insights.push(`${last7} tasks done in the last 7 days, down from ${prev7} the week before.`);
+    if (busiest && busiest.completed > 0) insights.push(`Most tasks are completed on ${busiest.day}.`);
     if (overdue.length) insights.push(`${overdue.length} task${overdue.length > 1 ? 's are' : ' is'} overdue.`);
     const heavy = Object.values(byCategory).sort((a, b) => b.open - a.open)[0];
-    if (heavy && heavy.open >= 3) insights.push(`Most of your open work is in ${heavy.category} (${heavy.open} tasks).`);
-    if (withDue.length >= 3) insights.push(`${Math.round((onTime / withDue.length) * 100)}% of tasks with a deadline were finished on time.`);
-    if (streak >= 2) insights.push(`You are on a ${streak}-day completion streak.`);
+    if (heavy && heavy.open >= 3) insights.push(`${heavy.category} has the most open tasks (${heavy.open}).`);
+    if (withDue.length >= 3) insights.push(`${Math.round((onTime / withDue.length) * 100)}% of tasks with a due date were done on time.`);
+    if (streak >= 2) insights.push(`At least one task done on each of the last ${streak} days.`);
   }
 
   return {

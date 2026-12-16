@@ -220,3 +220,5 @@ __marimo__/
 # Echo runtime data
 data/
 node_modules/
+dist/
+.cache/

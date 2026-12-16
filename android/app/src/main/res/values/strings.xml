@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Echo</string>
+    <string name="title_activity_main">Echo</string>
+    <string name="package_name">app.echo.productivity</string>
+    <string name="custom_url_scheme">app.echo.productivity</string>
+</resources>

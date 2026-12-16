@@ -6,13 +6,18 @@
  */
 const path = require('node:path');
 const { openDatabase } = require('../src/db');
-const { hashPassword } = require('../src/auth');
+const crypto = require('node:crypto');
 const { classify } = require('../src/intelligence/classifier');
 const { today, addDays } = require('../src/intelligence/dates');
 
 const DB_FILE = process.env.DB_FILE || path.join(process.env.DATA_DIR || path.join(__dirname, '..', 'data'), 'echo.db');
 const EMAIL = 'demo@echo.local';
 const PASSWORD = 'demo-password';
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16);
+  return `scrypt$${salt.toString('hex')}$${crypto.scryptSync(password, salt, 64).toString('hex')}`;
+}
 
 const db = openDatabase(DB_FILE);
 db.prepare('DELETE FROM users WHERE email = ?').run(EMAIL);
